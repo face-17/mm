@@ -1,0 +1,130 @@
+<link rel="stylesheet" href="prank_video_app.css">
+
+<div id="app">
+  <!-- Cute Window Header -->
+  <div class="cute-window-header">
+    <div class="cute-dots">
+      <span class="cute-dot pink"></span>
+      <span class="cute-dot yellow"></span>
+      <span class="cute-dot green"></span>
+    </div>
+    <div class="cute-window-title">🐰 ทำให้หนูเลยนะ 🐾</div>
+    <div style="width: 44px;"></div> <!-- spacer -->
+  </div>
+
+  <div class="app-content">
+
+    <!-- Screen 1: Welcome -->
+    <div id="screen-welcome" style="text-align: center; animation: fadeIn 0.4s ease;">
+      <div class="welcome-emoji">🎬</div>
+      <h2 class="welcome-title">วิดีโอสุดพิเศษ!</h2>
+      <p class="welcome-subtitle">กดเข้ามาดูบันทึกวิดีโอ<br>💕</p>
+      <button class="cute-btn" onclick="startPrank()">
+        ▶ ดูวิดีโอเลย!
+      </button>
+      <p class="visitor-count">⭐ เล่นวิดีโอต้นฉบับคมชัด</p>
+    </div>
+
+    <!-- Screen 2: Loading -->
+    <div id="screen-loading" style="display:none; text-align: center; animation: fadeIn 0.4s ease;">
+      <div class="cute-card">
+        <div class="cute-video-placeholder">
+          <div class="cute-loader-container">
+            <div class="loader">🧸</div> <!-- Cute Teddy Bear Loader -->
+            <p id="load-text" class="load-text">กำลังค้นหาวิดีโอ...</p>
+          </div>
+        </div>
+        <div class="buffering-status">
+          <div class="buffering-dot"></div>
+          <span class="buffering-text">กำลังโหลดฟีดความฟิน...</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Fake Play (Now plays real video for a bit!) -->
+    <div id="screen-fake-play" style="display:none; animation: fadeIn 0.4s ease;">
+      <div class="cute-player-border">
+        <div id="video-area" class="cute-video-area" onclick="clickPlay()">
+
+          <!-- Real HTML5 Video element -->
+          <video id="main-video" width="100%" height="220" style="display: none; object-fit: cover;" playsinline
+            preload="auto">
+            <!-- REPLACE THIS URL WITH YOUR OWN VIDEO LINK (.mp4) -->
+            <source src="lo.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับวิดีโอจ้า 🥺
+          </video>
+
+          <!-- Play Button Overlay -->
+          <div id="play-overlay"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div class="cute-play-button">
+              <span>▶</span>
+            </div>
+            <div class="cute-progress-container">
+              <div class="cute-fake-progress-track">
+                <div class="cute-fake-progress-fill" id="fake-progress"></div>
+              </div>
+            </div>
+            <div class="video-time">1:03</div>
+          </div>
+
+        </div>
+        <div class="video-info">
+          <p class="video-title">😂 มีคนให้ปลุกตอน ตี 5 [ต้องดูให้จบนะ] </p>
+          <p class="video-meta">👀 2.4M views ·เยอะมากกกกกก</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Error -->
+    <div id="screen-error" style="display:none; text-align: center; animation: fadeIn 0.4s ease;">
+      <div class="cute-card">
+        <div class="error-emoji">🥺👉👈</div>
+        <h3 class="error-title">อุ๊ย! ผิดพลาดนิดหน่อยจ้า (403)</h3>
+        <p class="error-desc">หน้านี้กำหนดให้อายุ 18 ปีขึ้นไปน้า<br>กรุณายืนยันวันเกิดของคุณก่อนเข้าร่วม</p>
+        <input type="text" id="birthdate-input" class="cute-input" placeholder="วัน/เดือน/ปีเกิด เช่น 01/01/2000"
+          oninput="checkBirthdate(this.value)">
+        <p class="security-note">🔒 ข้อมูลถูกกอดไว้และปลอดภัยแน่นอนจ้า</p>
+      </div>
+    </div>
+
+    <!-- Screen 5: Prank -->
+    <div id="screen-prank" style="display:none; text-align: center; animation: fadeIn 0.4s ease;">
+      <div class="cute-card">
+        <div class="prank-emoji">🧸🎉</div>
+        <h2 class="prank-title">โดนแกงแล้วน้าา! 💕</h2>
+        <p class="prank-desc1">ดูจนจบเลยเหรอ! หลงเชื่อจริงดิ 5555 😂</p>
+
+        <!-- Cute Star Rating Container -->
+        <div style="margin: 18px 0;">
+          <p style="font-size: 14px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 6px;">
+            น่ารักมั้ย ❤️ ⭐</p>
+          <div class="rating-stars"
+            style="display: flex; gap: 8px; justify-content: center; font-size: 28px; cursor: pointer;">
+            <span onclick="setRating(1)" class="star-item" data-value="1">⭐</span>
+            <span onclick="setRating(2)" class="star-item" data-value="2">⭐</span>
+            <span onclick="setRating(3)" class="star-item" data-value="3">⭐</span>
+            <span onclick="setRating(4)" class="star-item" data-value="4">⭐</span>
+            <span onclick="setRating(5)" class="star-item" data-value="5">⭐</span>
+          </div>
+          <p id="rating-feedback"
+            style="font-size: 13px; font-weight: 600; color: #D4537E; min-height: 18px; margin: 6px 0 0;"></p>
+        </div>
+
+        <p class="prank-desc2">แกล้งหยอกๆ แบบนี้แหละ แต่น่ารักใช่ป่ะล่ะ ~ 🧸✨</p>
+        <div class="btn-group">
+          <button class="cute-btn-secondary" onclick="resetAll()">
+            🔄 ดูอีกรอบ
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="prank_video_app.js" defer></script>
